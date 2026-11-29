@@ -1,0 +1,64 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+</group>
+
+<group name="homesoc,ssh,authentication_failed,">
+
+  <rule id="100002" level="10">
+    <if_sid>2502</if_sid>
+    <decoded_as>sshd</decoded_as>
+    <description>HomeSOC: Multiple SSH authentication failures from $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+</group>
+
+<group name="homesoc,ssh,authentication_failures,">
+
+  <rule id="100003" level="12" frequency="5" timeframe="60">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_srcip />
+    <description>HomeSOC: Possible SSH brute force from $(srcip)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+</group>
+
+<group name="homesoc,threat_intelligence,ioc,">
+
+  <rule id="100004" level="10">
+    <if_sid>86601</if_sid>
+    <list field="src_ip" lookup="address_match_key">etc/lists/homesoc/test-ips</list>
+    <description>HomeSOC: Suricata source IP matched test IOC - $(src_ip)</description>
+  </rule>
+
+</group>
+<group name="homesoc,active_response_test,">
+
+  <rule id="100005" level="12">
+    <if_sid>5760</if_sid>
+    <srcip>192.0.2.100</srcip>
+    <description>HomeSOC: Automated firewall response test</description>
+  </rule>
+
+</group>

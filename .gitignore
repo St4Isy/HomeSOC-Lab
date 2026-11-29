@@ -1,0 +1,32 @@
+# Sensitive information
+*.key
+*.pem
+*.p12
+*.pfx
+*.pass
+.env*
+client.keys
+authd.pass
+id_rsa*
+id_ed25519*
+homesoc_ed25519*
+
+# Backups
+Backups/
+*.tar.gz
+*.zip
+
+# Virtual machines
+*.vdi
+*.vmdk
+*.ova
+*.vbox
+
+# Raw logs
+*.log
+alerts.json
+eve.json
+
+# Python
+__pycache__/
+*.pyc
