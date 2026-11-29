@@ -1,22 +1,12 @@
-\# HomeSOC Lab — Security Operations Center
+# HomeSOC Lab — Security Operations Center
 
-
-
-\## Project Overview
-
-
+## Project Overview
 
 A hands-on cybersecurity home lab designed to simulate the core operations of a Security Operations Center (SOC).
 
-
-
 The project focuses on security monitoring, detection engineering, network intrusion detection, vulnerability management, automated incident response, and incident investigation.
 
-
-
-\## Infrastructure
-
-
+## Infrastructure
 
 | Component | Technology | IP Address |
 
@@ -30,73 +20,53 @@ The project focuses on security monitoring, detection engineering, network intru
 
 | Security Testing | Kali Linux, WSL 2 | Windows host network |
 
-
-
 Virtualization: Oracle VirtualBox
-
-
 
 Lab network: 192.168.100.0/24
 
+## Technology Stack
 
+- Wazuh SIEM 4.14.11
 
-\## Technology Stack
+- Suricata IDS 8.0.8
 
+- Microsoft Sysmon
 
+- Linux Auditd
 
-\- Wazuh SIEM 4.14.11
+- File Integrity Monitoring (FIM)
 
-\- Suricata IDS 8.0.8
+- Security Configuration Assessment (SCA)
 
-\- Microsoft Sysmon
+- CIS Benchmarks
 
-\- Linux Auditd
+- MITRE ATT\&CK
 
-\- File Integrity Monitoring (FIM)
+- Python
 
-\- Security Configuration Assessment (SCA)
+- Bash and PowerShell
 
-\- CIS Benchmarks
+- UFW and iptables
 
-\- MITRE ATT\&CK
+- Git and GitHub
 
-\- Python
+## Implemented Security Capabilities
 
-\- Bash and PowerShell
+### Endpoint Security
 
-\- UFW and iptables
+- Centralized Windows and Linux event collection.
 
-\- Git and GitHub
+- Windows process monitoring using Sysmon.
 
+- Linux security auditing using Auditd.
 
+- Real-time file integrity monitoring.
 
-\## Implemented Security Capabilities
+- SSH authentication monitoring.
 
-
-
-\### Endpoint Security
-
-
-
-\- Centralized Windows and Linux event collection.
-
-\- Windows process monitoring using Sysmon.
-
-\- Linux security auditing using Auditd.
-
-\- Real-time file integrity monitoring.
-
-\- SSH authentication monitoring.
-
-
-
-\### Detection Engineering
-
-
+### Detection Engineering
 
 Developed custom Wazuh detection rules:
-
-
 
 | Rule ID | Detection | Level |
 
@@ -110,205 +80,166 @@ Developed custom Wazuh detection rules:
 
 | 100005 | Automated firewall response test | 12 |
 
+### Network Security
 
+- Deployed Suricata IDS.
 
-\### Network Security
+- Integrated Suricata EVE JSON logs with Wazuh.
 
+- Configured custom ICMP detection signature (SID 1000001).
 
+- Validated network alert delivery to the SIEM.
 
-\- Deployed Suricata IDS.
+### Vulnerability Management
 
-\- Integrated Suricata EVE JSON logs with Wazuh.
+- Identified vulnerable software using Wazuh.
 
-\- Configured custom ICMP detection signature (SID 1000001).
+- Removed an outdated Firefox installation.
 
-\- Validated network alert delivery to the SIEM.
+- Reduced reported vulnerability findings by 965 entries, including 203 critical findings.
 
+### Security Hardening
 
+- Configured UFW firewall.
 
-\### Vulnerability Management
+- Restricted SSH access to the lab network.
 
+- Performed CIS security configuration assessments.
 
+- Improved the Linux CIS compliance score from 44% to 45%.
 
-\- Identified vulnerable software using Wazuh.
+### Threat Intelligence
 
-\- Removed an outdated Firefox installation.
+- Created a custom CDB list of synthetic indicators.
 
-\- Reduced reported vulnerability findings by 965 entries, including 203 critical findings.
+- Developed IOC matching rules.
 
+- Validated positive and negative detection scenarios using Wazuh Logtest.
 
+### Automated Incident Response
 
-\### Security Hardening
+- Developed a custom Python Active Response script.
 
+- Configured trusted IP exclusions.
 
+- Implemented a timed firewall response.
 
-\- Configured UFW firewall.
+- Validated add and delete response commands with a 60-second timeout.
 
-\- Restricted SSH access to the lab network.
-
-\- Performed CIS security configuration assessments.
-
-\- Improved the Linux CIS compliance score from 44% to 45%.
-
-
-
-\### Threat Intelligence
-
-
-
-\- Created a custom CDB list of synthetic indicators.
-
-\- Developed IOC matching rules.
-
-\- Validated positive and negative detection scenarios using Wazuh Logtest.
-
-
-
-\### Automated Incident Response
-
-
-
-\- Developed a custom Python Active Response script.
-
-\- Configured trusted IP exclusions.
-
-\- Implemented a timed firewall response.
-
-\- Validated add and delete response commands with a 60-second timeout.
-
-
-
-\### SOC Dashboard
-
-
+### SOC Dashboard
 
 Created a custom security monitoring dashboard displaying:
 
+- Total security alerts.
 
+- High-severity alerts.
 
-\- Total security alerts.
+- SSH authentication failures.
 
-\- High-severity alerts.
+- Suricata IDS alerts.
 
-\- SSH authentication failures.
+- IOC matches.
 
-\- Suricata IDS alerts.
+- File integrity alerts.
 
-\- IOC matches.
+- Security event timeline.
 
-\- File integrity alerts.
+- Alert severity distribution.
 
-\- Security event timeline.
-
-\- Alert severity distribution.
-
-
-
-\### Incident Investigation
-
-
+### Incident Investigation
 
 Conducted a controlled security simulation (INC-001) involving:
 
+- Network activity.
 
+- SSH authentication.
 
-\- Network activity.
+- Elevated privilege usage.
 
-\- SSH authentication.
+- File creation and modification.
 
-\- Elevated privilege usage.
+- Timeline reconstruction.
 
-\- File creation and modification.
+- File hash analysis.
 
-\- Timeline reconstruction.
+- MITRE ATT\&CK mapping.
 
-\- File hash analysis.
+- Incident classification.
 
-\- MITRE ATT\&CK mapping.
+## Repository Structure
 
-\- Incident classification.
+    HomeSOC-Lab/
 
+    ├── architecture/
 
+    ├── documentation/
 
-\## Repository Structure
+    ├── detection-rules/
 
+    ├── suricata/
 
+    ├── active-response/
 
-&#x20;   HomeSOC-Lab/
+    ├── threat-intelligence/
 
-&#x20;   ├── architecture/
+    ├── incident-reports/
 
-&#x20;   ├── documentation/
+    ├── screenshots/
 
-&#x20;   ├── detection-rules/
+    ├── .gitignore
 
-&#x20;   ├── suricata/
+    └── README.md
 
-&#x20;   ├── active-response/
+## Practical Skills
 
-&#x20;   ├── threat-intelligence/
+- SOC monitoring and alert triage
 
-&#x20;   ├── incident-reports/
+- Security log analysis
 
-&#x20;   ├── screenshots/
+- Detection engineering
 
-&#x20;   ├── .gitignore
+- SIEM administration
 
-&#x20;   └── README.md
+- Network traffic monitoring
 
+- Vulnerability assessment
 
+- Linux security hardening
 
-\## Practical Skills
+- Threat intelligence
 
+- Automated incident response
 
+- Incident investigation and reporting
 
-\- SOC monitoring and alert triage
+## Validation and Limitations
 
-\- Security log analysis
+- Rules 100002 and 100005 were validated in the operational SIEM.
 
-\- Detection engineering
+- Rules 100003 and 100004 were validated using Logtest; live-event validation remains pending.
 
-\- SIEM administration
+- Firewall response logs confirmed the add/delete lifecycle. The temporary DROP rule was not directly captured during enforcement.
 
-\- Network traffic monitoring
+- Full backup restoration testing remains pending.
 
-\- Vulnerability assessment
+- Incident evidence requires final source IP and file hash verification.
 
-\- Linux security hardening
+- Suricata monitors the Linux endpoint interface rather than the entire laboratory network.
 
-\- Threat intelligence
-
-\- Automated incident response
-
-\- Incident investigation and reporting
-
-
-
-\## Validation and Limitations
-
-
-
-\- Rules 100002 and 100005 were validated in the operational SIEM.
-
-\- Rules 100003 and 100004 were validated using Logtest; live-event validation remains pending.
-
-\- Firewall response logs confirmed the add/delete lifecycle. The temporary DROP rule was not directly captured during enforcement.
-
-\- Full backup restoration testing remains pending.
-
-\- Incident evidence requires final source IP and file hash verification.
-
-\- Suricata monitors the Linux endpoint interface rather than the entire laboratory network.
-
-
-
-\## Disclaimer
-
-
+## Disclaimer
 
 This project was developed exclusively for educational purposes. All security tests were performed within an authorized personal laboratory environment.
 
-
-
 No production systems or unauthorized external targets were involved.
 
+
+## Project Navigation
+
+- [Network Architecture](architecture/network-diagram.md)
+- [Infrastructure Documentation](documentation/infrastructure.md)
+- [Security Lab Results](documentation/lab-results.md)
+- [Custom Wazuh Rules](detection-rules/local_rules.xml)
+- [Suricata IDS Rules](suricata/homesoc.rules)
+- [Python Active Response](active-response/homesoc-response.py)
+- [Threat Intelligence IOC List](threat-intelligence/test-ips)
+- [Incident Investigation INC-001](incident-reports/INC-001.md)
